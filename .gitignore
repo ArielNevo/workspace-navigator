@@ -15,3 +15,6 @@ video/public/vo/*.wav
 !video/public/vo/.keep
 *.tsbuildinfo
 public/axe.min.js
+media-src/vo/v2
+media-src/vo/final-v2
+media-src/avatar/work2

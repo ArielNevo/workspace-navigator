@@ -43,7 +43,7 @@ export const VIDEOS: Video[] = [
     title: 'שלוש דרכים להכניס את Workspace לעבודה',
     subtitle: 'תוספת, שילוב או חלופה. ולמה זה לא אותו דבר.',
     audience: 'לכולם',
-    seconds: 38,
+    seconds: 40,
     transcript: [
       'יש שלוש דרכים להכניס את Google Workspace לעבודה, והן לא אותו דבר.',
       'הראשונה: מוסיפים יכולת ל־Office. המסמך נשאר ב־Word, והבינה המלאכותית עוזרת להבין ולנסח.',
@@ -58,7 +58,7 @@ export const VIDEOS: Video[] = [
     title: 'מסמך ארוך? Gemini Notebook לצד Word',
     subtitle: 'שאלה ממוקדת, תשובה עם הפניות, ובדיקה שלכם.',
     audience: 'עובדים ומנהלים',
-    seconds: 34,
+    seconds: 33,
     transcript: [
       'קיבלתם נוהל של ארבעים עמודים ושאלה דחופה. מה עושים?',
       'ב־Gemini Notebook מעלים את המסמכים המאושרים, ושואלים: מה נדרש לעשות?',
