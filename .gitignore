@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+media-src/vo/takes
+media-src/avatar/work
+video/node_modules
+video/out
+*.log
+# internal planning document: not for a public repository
+*.docx
+media-src/vo/redo
+media-src/vo/final
+media-src/sources-found.json
+video/public/vo/*.wav
+!video/public/vo/.keep
+*.tsbuildinfo
