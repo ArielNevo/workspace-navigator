@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, Clock, Play, CircleCheck, CircleDashed, Lock, FileText, MessagesSquare } from 'lucide-react'
+import { ArrowLeft, Clock, Play, CircleCheck, CircleDashed, Lock, FileText, MessagesSquare, GraduationCap, Users2, Compass } from 'lucide-react'
+import { STAGES } from '../content/path'
 import { Btn, DomainBadge, Tag, TrackTag } from '../components/ui'
 import { Presenter } from '../components/Presenter'
 import { Mascot } from '../components/Mascot'
@@ -161,14 +162,26 @@ export function Home() {
               <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mt-5 max-w-[460px] text-lg leading-relaxed text-ink-2 md:text-xl">
                 בחרו משימה מהעבודה. נווט מתאים לה שימוש ב־Google Workspace, מראה איך זה נראה, ומסביר מה נשאר ב־Office.
               </motion.p>
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-8 flex flex-wrap gap-3">
-                <Btn to="/match" size="lg">
-                  התאמה אישית בדקה <ArrowLeft size={20} aria-hidden="true" />
-                </Btn>
-                <Btn to="/demo/long-doc" size="lg" variant="light">
-                  <Play size={18} aria-hidden="true" /> לראות הדגמה
-                </Btn>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-8 grid max-w-[480px] gap-3 sm:grid-cols-2">
+                <Link to="/path" className="lift group rounded-[22px] bg-ink p-4 text-paper hover:bg-volt">
+                  <GraduationCap size={22} aria-hidden="true" />
+                  <span className="mt-2 block text-[17px] font-bold">אני רוצה ללמוד</span>
+                  <span className="block text-[13.5px] text-paper/75">שלושה שלבים, מהבסיס ועד עוזרים אישיים</span>
+                </Link>
+                <Link to="/path#unit" className="lift group rounded-[22px] border border-line bg-white p-4">
+                  <Users2 size={22} className="text-teal" aria-hidden="true" />
+                  <span className="mt-2 block text-[17px] font-bold">אני רוצה הכשרה לצוות שלי</span>
+                  <span className="block text-[13.5px] text-muted">יום אצלכם ביחידה, עם הדוגמאות שלכם</span>
+                </Link>
               </motion.div>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14.5px]">
+                <Link to="/match" className="inline-flex items-center gap-1.5 font-semibold text-ink underline decoration-line underline-offset-4 hover:text-volt">
+                  <Compass size={16} aria-hidden="true" /> התאמה אישית בדקה
+                </Link>
+                <Link to="/demo/long-doc" className="inline-flex items-center gap-1.5 font-semibold text-ink underline decoration-line underline-offset-4 hover:text-volt">
+                  <Play size={15} aria-hidden="true" /> לראות הדגמה
+                </Link>
+              </div>
               <p className="mt-6 flex items-center gap-2 text-[13.5px] text-muted">
                 <Lock size={14} aria-hidden="true" /> בלי חשבון, בלי מודל שפה, בלי העלאת קבצים
               </p>
@@ -192,6 +205,35 @@ export function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="mx-auto mb-14 max-w-[1240px] px-5 md:px-8" aria-labelledby="stages-title">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="stages-title" className="display text-3xl md:text-[40px]">
+            שלושה שלבים בדרך
+          </h2>
+          <Link to="/path" className="pill text-[15px] text-ink-2 hover:text-volt">
+            למסלול הלמידה <ArrowLeft size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <ol className="mt-6 grid gap-3 md:grid-cols-3">
+          {STAGES.map((st, i) => (
+            <li key={st.id}>
+              <Link to="/path#stages" className="lift flex h-full items-start gap-4 rounded-[24px] border border-line bg-white p-5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-[20px] font-bold" style={{ background: st.color, color: st.ink }}>
+                  {['א', 'ב', 'ג'][i]}
+                </span>
+                <span>
+                  <span className="block text-[12.5px] font-semibold text-muted">
+                    {st.level} | {st.tag} · <span className="ltr">{st.tool.split(' (')[0]}</span>
+                  </span>
+                  <span className="mt-0.5 block text-[19px] font-bold">{st.name}</span>
+                  <span className="mt-1 block text-[14px] leading-snug text-ink-2">{st.concept.split(':')[0].split('. ')[0]}.</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <TaskPicker />

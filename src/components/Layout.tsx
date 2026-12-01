@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Home, Compass, LayoutGrid, PlayCircle, ArrowLeftRight, Briefcase, Menu, X, Sparkles, ShieldAlert } from 'lucide-react'
+import { Home, Route, Compass, LayoutGrid, PlayCircle, ArrowLeftRight, Briefcase, Menu, X, Sparkles, ShieldAlert } from 'lucide-react'
 import { useStore, levelOf, lastAward, set } from '../lib/store'
 import { AUDIENCES } from '../content/meta'
 import { CONTENT_VERSION, VERIFIED_AT } from '../content/meta'
@@ -10,6 +10,7 @@ import type { Audience } from '../content/types'
 
 const NAV = [
   { to: '/', label: 'בית', icon: Home, end: true },
+  { to: '/path', label: 'מסלול הלמידה', icon: Route },
   { to: '/match', label: 'התאמה אישית', icon: Compass },
   { to: '/catalog', label: 'קטלוג שימושים', icon: LayoutGrid },
   { to: '/learn', label: 'הדגמות וסרטונים', icon: PlayCircle },
@@ -29,7 +30,7 @@ export function Logo() {
       </svg>
       <span className="leading-none">
         <span className="display block text-[26px]">נווט</span>
-        <span className="block whitespace-nowrap text-[11px] font-medium tracking-wide text-muted">Google Workspace בעבודה</span>
+        <span className="block whitespace-nowrap text-[11px] font-medium tracking-wide text-ink-2">Google Workspace בעבודה</span>
       </span>
     </Link>
   )
@@ -72,7 +73,7 @@ function XpPill() {
 function RolePicker() {
   const role = useStore((s) => s.role)
   return (
-    <label className="hidden items-center gap-2 text-sm text-muted xl:flex">
+    <label className="hidden items-center gap-2 text-sm text-muted 2xl:flex">
       <span>אני</span>
       <select
         value={role ?? ''}
@@ -107,7 +108,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 md:px-8">
           <Logo />
-          <nav aria-label="ניווט ראשי" className="hidden lg:block">
+          <nav aria-label="ניווט ראשי" className="hidden xl:block">
             <ul className="flex items-center gap-1">
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -125,14 +126,14 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2">
             <RolePicker />
             <XpPill />
-            <button type="button" className="pill p-2 hover:bg-paper-2 lg:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="תפריט">
+            <button type="button" className="pill p-2 hover:bg-paper-2 xl:hidden" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="תפריט">
               {open ? <X /> : <Menu />}
             </button>
           </div>
         </div>
         <AnimatePresence>
           {open && (
-            <motion.nav initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden border-t border-line lg:hidden" aria-label="ניווט במובייל">
+            <motion.nav initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden border-t border-line xl:hidden" aria-label="ניווט במובייל">
               <ul className="grid gap-1 p-4">
                 {[...NAV, { to: '/journey', label: 'המסע שלי', icon: Sparkles }, { to: '/sources', label: 'מקורות ומדיניות', icon: ShieldAlert }].map((n) => (
                   <li key={n.to}>

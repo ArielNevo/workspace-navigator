@@ -21,6 +21,8 @@ export interface State {
   implCards: number
   shortlist: string[]
   welcomed: boolean
+  trafficBest: number
+  unitRequests: number
 }
 
 const KEY = 'navigator-v1'
@@ -39,6 +41,8 @@ const initial: State = {
   implCards: 0,
   shortlist: [],
   welcomed: false,
+  trafficBest: 0,
+  unitRequests: 0,
 }
 
 function load(): State {
@@ -155,5 +159,6 @@ export const BADGES: Badge[] = [
   { id: 'viewer', name: 'צופה מתמיד', how: 'צפו ב־3 סרטוני הדרכה', earned: (s) => s.videosWatched.length >= 3 },
   { id: 'planner', name: 'מתכנן ניסוי', how: 'הפיקו כרטיס יישום', earned: (s) => s.implCards >= 1 },
   { id: 'explorer', name: 'סורק קטלוג', how: 'פתחו 12 כרטיסי שימוש', earned: (s) => s.seenCards.length >= 12 },
+  { id: 'gatekeeper', name: 'שומר סף', how: 'סווגו נכון 8 מתוך 10 ברמזור המידע', earned: (s) => s.trafficBest >= 8 },
   { id: 'navigator', name: 'נווט', how: 'השלימו את כל שמונה ההדגמות', earned: (s) => s.demosDone.length >= 8 },
 ]

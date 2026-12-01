@@ -414,6 +414,20 @@ export const SOURCES: Source[] = [
     "publisher": "Google",
     "url": "https://workspaceupdates.googleblog.com/2026/05/notebooklm-in-workspace-studio.html",
     "claim": "שילוב מחברות באוטומציות Studio"
+  },
+  {
+    "id": "X06",
+    "title": "הכשרות כלי ה-AI של Google Workspace",
+    "publisher": "מערך הדיגיטל הלאומי · הר הידע",
+    "url": "https://harhayeda.gov.il/digitalit/gws-ai-training/",
+    "claim": "שלושה שלבי למידה, דרכי השתתפות והרשמה"
+  },
+  {
+    "id": "X07",
+    "title": "הכשרה ייעודית לעובדי משרד",
+    "publisher": "מערך הדיגיטל הלאומי · הר הידע",
+    "url": "https://harhayeda.gov.il/digitalit/gws-ai-training-office-training/",
+    "claim": "המסלול המשרדי: יומיים, 30 עד 40 משתתפים וחלוקת אחריות"
   }
 ]
 

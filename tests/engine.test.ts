@@ -113,3 +113,27 @@ describe('content integrity', () => {
     for (const d of DEMOS) for (const u of d.useCases) expect(UC[u], u).toBeTruthy()
   })
 })
+
+import { STAGES, SYLLABUS } from '../src/content/path'
+import { ITEMS } from '../src/content/traffic'
+import { VIDEOS } from '../src/content/media'
+
+describe('learning path and traffic light', () => {
+  it('three stages whose demos, cards and videos exist', () => {
+    expect(STAGES.map((s) => s.tag)).toEqual(['בסיס', 'העמקה', 'מומחיות'])
+    for (const s of STAGES) {
+      for (const d of s.demos) expect(DEMOS.some((x) => x.id === d), d).toBe(true)
+      for (const c of s.cards) expect(UC[c], c).toBeTruthy()
+      if (s.video) expect(VIDEOS.some((v) => v.id === s.video), s.video).toBe(true)
+    }
+  })
+  it('each syllabus day has seven topics and an output', () => {
+    for (const d of SYLLABUS) {
+      expect(d.topics).toHaveLength(7)
+      expect(d.output.length).toBeGreaterThan(10)
+    }
+  })
+  it('traffic items cover all three lights', () => {
+    expect(new Set(ITEMS.map((i) => i.answer)).size).toBe(3)
+  })
+})

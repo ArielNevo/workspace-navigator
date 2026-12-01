@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Printer, Copy, Check, TriangleAlert, Calculator, ShieldCheck, ToggleRight, Mail, CalendarClock, KeyRound, HardDrive } from 'lucide-react'
+import { Printer, Copy, Check, TriangleAlert, ShieldCheck, ToggleRight, Mail, CalendarClock, KeyRound, HardDrive } from 'lucide-react'
 import { Btn, PageHead, Section, Tag } from '../components/ui'
 import { Presenter } from '../components/Presenter'
 import { AVATAR } from '../content/media'
 import { USE_CASES, UC } from '../content/usecases'
 import { CAP } from '../content/capabilities'
-import { AI_TOGGLES, BOUNDARIES, CONTROL_GROUPS, IMPL, MEASURE_LAYERS, PLAYBOOK } from '../content/admin'
+import { AI_TOGGLES, BOUNDARIES, CONTROL_GROUPS, IMPL } from '../content/admin'
+import { AiLayers, Challenges, Governance, Roi, Rollout } from '../components/RolloutSections'
 import { SRC } from '../content/sources'
 import { readiness } from '../lib/engine'
 import { award, get, set, useStore } from '../lib/store'
@@ -24,21 +25,24 @@ export function Managers() {
     <>
       <PageHead
         title="למנהלים: מתהליך לניסוי"
-        lead="השאלה של מנהל היא לא איזה כלי, אלא איזה תהליך. כאן בונים כרטיס יישום, מתכננים פיילוט, מעריכים תועלת בלי להגזים, ומבינים מה מנהל המערכת שולט בו."
+        lead="השאלה של מנהל היא לא איזה כלי, אלא איזה תהליך. כאן מתכננים פריסה יחידה אחרי יחידה, בונים כרטיס יישום, בודקים נקודת איזון בלי להגזים, ומבינים מה מנהל המערכת שולט בו."
         art={
           <div className="w-full max-w-[460px]">
             <Presenter clip={clip} size="sm" intro={AVATAR[clip].intro} transcript={AVATAR[clip].transcript} cta="הקשיבו" />
           </div>
         }
       >
+        <Btn variant="soft" size="sm" to="/managers#playbook">
+          שלבי פריסה
+        </Btn>
         <Btn variant="soft" size="sm" to="/managers#impl">
           כרטיס יישום
         </Btn>
-        <Btn variant="soft" size="sm" to="/managers#playbook">
-          מסלול הטמעה
-        </Btn>
         <Btn variant="soft" size="sm" to="/managers#benefit">
-          אומדן תועלת
+          נקודת איזון
+        </Btn>
+        <Btn variant="soft" size="sm" to="/managers#governance">
+          ממשל ומדידה
         </Btn>
         <Btn variant="soft" size="sm" to="/managers#admin">
           בקרות ומשילות
@@ -47,9 +51,12 @@ export function Managers() {
           דו־קיום עם Microsoft
         </Btn>
       </PageHead>
+      <Rollout />
+      <Challenges />
       <ImplCard />
-      <Playbook />
-      <Benefit />
+      <Roi />
+      <AiLayers />
+      <Governance />
       <AdminHub />
       <Coexistence />
     </>
@@ -240,102 +247,6 @@ function ImplCard() {
             </Btn>
           </div>
         </motion.article>
-      </div>
-    </Section>
-  )
-}
-
-/* ───────── Playbook & measurement ───────── */
-
-function Playbook() {
-  return (
-    <Section id="playbook" title="מסלול הטמעה" lead="שלושה שלבים. כל שלב מתחיל רק כשהקודם הראה תוצאה, ומדדי הלמידה נמדדים בנפרד ממדדי התועלת.">
-      <ol className="grid gap-4 md:grid-cols-3">
-        {PLAYBOOK.map((p, i) => (
-          <li key={p.phase} className="card relative flex flex-col p-6">
-            <div className="flex items-center justify-between">
-              <span className="num grid h-10 w-10 place-items-center rounded-full bg-ink text-paper">{i + 1}</span>
-              <Tag tone="copper">{p.days}</Tag>
-            </div>
-            <h3 className="display mt-4 text-[28px]">{p.phase}</h3>
-            <p className="mt-1 text-[15px] text-ink-2">{p.goal}</p>
-            <ul className="mt-4 flex-1 space-y-2 text-[14.5px]">
-              {p.steps.map((s) => (
-                <li key={s} className="flex gap-2">
-                  <Check size={15} className="mt-1 shrink-0 text-teal" aria-hidden="true" /> {s}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 rounded-2xl bg-paper p-3">
-              <div className="text-[12.5px] font-semibold text-muted">מדדים</div>
-              <ul className="mt-1 space-y-1 text-[14px]">
-                {p.kpis.map((k) => (
-                  <li key={k}>· {k}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-6 overflow-x-auto rounded-[24px] border border-line bg-white">
-        <table className="w-full min-w-[640px] text-[14.5px]">
-          <caption className="p-4 text-right text-[16px] font-bold">ארבע שכבות מדידה, ומה אסור להסיק מהן</caption>
-          <thead>
-            <tr className="bg-paper-2 text-right text-[13px] text-muted">
-              <th className="p-3 font-semibold">שכבה</th>
-              <th className="p-3 font-semibold">מדדים</th>
-              <th className="p-3 font-semibold">מה אין להסיק</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MEASURE_LAYERS.map((m) => (
-              <tr key={m.layer} className="border-t border-line">
-                <th scope="row" className="p-3 text-right font-bold">
-                  {m.layer}
-                </th>
-                <td className="p-3">{m.metrics}</td>
-                <td className="p-3 text-bad">{m.not}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Section>
-  )
-}
-
-function Benefit() {
-  const [n, setN] = useState(50)
-  const [freq, setFreq] = useState(4)
-  const [min, setMin] = useState(15)
-  const hours = Math.round((n * freq * min) / 60)
-  const Slider = ({ label, value, set, min: lo, max, step, unit }: { label: string; value: number; set: (v: number) => void; min: number; max: number; step: number; unit: string }) => (
-    <label className="grid gap-2">
-      <span className="flex items-baseline justify-between text-[14.5px]">
-        <span className="font-semibold">{label}</span>
-        <span className="num text-xl">
-          {value} <span className="text-[13px] text-muted">{unit}</span>
-        </span>
-      </span>
-      <input type="range" min={lo} max={max} step={step} value={value} onChange={(e) => set(Number(e.target.value))} className="accent-[#2b3cff]" />
-    </label>
-  )
-  return (
-    <Section id="benefit" title="אומדן תועלת שאפשר לבחון" lead="עובדים × תדירות × דקות שנחסכו, חלקי 60. הזמן החדש כולל הכנת קלט, בדיקה, תיקון והעברה למערכת הקובעת. זה אומדן קיבולת, לא חיסכון בשכר.">
-      <div className="grid gap-6 rounded-[28px] bg-paper-2 p-6 md:grid-cols-[1.2fr_1fr] md:p-8">
-        <div className="grid gap-5">
-          <Slider label="עובדים פעילים" value={n} set={setN} min={5} max={500} step={5} unit="עובדים" />
-          <Slider label="משימות בחודש לעובד" value={freq} set={setFreq} min={1} max={30} step={1} unit="משימות" />
-          <Slider label="דקות שנחסכות במשימה, אחרי בדיקה ותיקון" value={min} set={setMin} min={0} max={90} step={1} unit="דקות" />
-        </div>
-        <div className="flex flex-col justify-center rounded-[24px] bg-white p-6 text-center">
-          <Calculator className="mx-auto text-copper" aria-hidden="true" />
-          <div className="num mt-3 text-[64px] leading-none" aria-live="polite">
-            {hours.toLocaleString('he-IL')}
-          </div>
-          <div className="mt-1 text-[15px] text-ink-2">שעות בחודש של קיבולת שמתפנה</div>
-          <p className="mt-4 text-[13px] text-muted">נתונים להמחשה. הפיילוט צריך לבדוק אם ההנחות מתקיימות ואם איכות התוצר נשמרת.</p>
-        </div>
       </div>
     </Section>
   )

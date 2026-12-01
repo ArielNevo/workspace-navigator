@@ -202,7 +202,7 @@ export const SIM_RESULT = {
   ontop: {
     name: 'On Top: תוספת לצד Office',
     line: 'Office נשאר. Workspace נכנס כשכבת AI, ידע ועבודה משותפת בתהליכים שנבחרו.',
-    first: ['Gemini app ו־Gemini Notebook לצד Word ו־Excel', 'מקור קובע אחד לכל תהליך משולב', 'פיילוט של 40 עד 60 משתתפים על 4 עד 6 משימות'],
+    first: ['Gemini app ו־Gemini Notebook לצד Word ו־Excel', '"על גבי" הוא גשר: לכל יחידה רבעון יעד למעבר לדואר, יומן וקבצים', 'מקור קובע אחד לכל תהליך משולב', 'פיילוט של 40 עד 60 משתתפים על 4 עד 6 משימות'],
   },
   staged: {
     name: 'מעבר מדורג, תהליך אחרי תהליך',

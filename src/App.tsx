@@ -10,6 +10,7 @@ import { Managers } from './pages/Managers'
 import { Journey } from './pages/Journey'
 import { Sources } from './pages/Sources'
 import { NotFound } from './pages/NotFound'
+import { Path } from './pages/Path'
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/path" element={<Path />} />
           <Route path="/match" element={<Match />} />
           <Route path="/catalog" element={<Catalog />} />
           <Route path="/catalog/:id" element={<Catalog />} />
