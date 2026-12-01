@@ -65,7 +65,7 @@ function Translator() {
             const I = FIT_ICON[f]
             return (
               <button key={f} type="button" aria-pressed={fit === f} onClick={() => setFit(fit === f ? null : f)} className={`pill px-3.5 py-2 text-[14px] ${fit === f ? 'bg-ink text-paper' : `${FIT_STYLE[f]}`}`}>
-                <I size={15} aria-hidden="true" /> {FIT_LABEL[f].label} <span className="num opacity-70">{counts[f]}</span>
+                <I size={15} aria-hidden="true" /> {FIT_LABEL[f].label} <span className="num">{counts[f]}</span>
               </button>
             )
           })}

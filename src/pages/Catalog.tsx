@@ -246,12 +246,12 @@ function Drawer({ u, onClose }: { u: UseCase; onClose: () => void }) {
             </div>
           )}
 
-          <dl className="mt-8 grid gap-5">
+          <div className="mt-8 grid gap-5">
             <Field label="מתי כדאי">{u.when}</Field>
             <Field label="מה צריך בכניסה">{u.input}</Field>
             <div>
-              <dt className="text-[13px] font-semibold text-muted">דרך העבודה</dt>
-              <dd>
+              <h3 className="text-[13px] font-semibold text-muted">דרך העבודה</h3>
+              <div>
                 <ol className="mt-2 space-y-2">
                   {u.steps.map((s, i) => (
                     <li key={i} className="flex gap-3 rounded-2xl bg-white p-3 text-[15.5px]">
@@ -260,7 +260,7 @@ function Drawer({ u, onClose }: { u: UseCase; onClose: () => void }) {
                     </li>
                   ))}
                 </ol>
-              </dd>
+              </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <Box label="התוצר" tone="ok">
@@ -294,19 +294,19 @@ function Drawer({ u, onClose }: { u: UseCase; onClose: () => void }) {
               </div>
             )}
             <div>
-              <dt className="text-[13px] font-semibold text-muted">יכולות ותלויות</dt>
-              <dd className="mt-2 flex flex-wrap gap-1.5">
+              <h3 className="text-[13px] font-semibold text-muted">יכולות ותלויות</h3>
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {u.capabilities.map((c) => (
                   <Tag key={c} className="border border-line bg-white">
                     {CAP[c].name}
                     {CAP[c].dependsOn && <span className="font-normal text-muted"> · תלוי ב־{CAP[c].dependsOn!.map((d) => CAP[d]?.name ?? d).join(', ')}</span>}
                   </Tag>
                 ))}
-              </dd>
+              </div>
             </div>
             <div>
-              <dt className="text-[13px] font-semibold text-muted">מקורות (אומתו ב־1.12.2026)</dt>
-              <dd>
+              <h3 className="text-[13px] font-semibold text-muted">מקורות (אומתו ב־1.12.2026)</h3>
+              <div>
                 <ul className="mt-2 space-y-1.5">
                   {u.sources.map((s) => {
                     const src = SRC[s]
@@ -326,9 +326,9 @@ function Drawer({ u, onClose }: { u: UseCase; onClose: () => void }) {
                     )
                   })}
                 </ul>
-              </dd>
+              </div>
             </div>
-          </dl>
+          </div>
 
           <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
             <Btn to={`/managers?uc=${u.id}#impl`}>
@@ -347,8 +347,8 @@ function Drawer({ u, onClose }: { u: UseCase; onClose: () => void }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-[13px] font-semibold text-muted">{label}</dt>
-      <dd className="mt-1 text-[16px] leading-relaxed">{children}</dd>
+      <h3 className="text-[13px] font-semibold text-muted">{label}</h3>
+      <div className="mt-1 text-[16px] leading-relaxed">{children}</div>
     </div>
   )
 }

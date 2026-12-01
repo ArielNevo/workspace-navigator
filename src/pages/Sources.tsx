@@ -65,13 +65,13 @@ export function Sources() {
                         <div className="font-semibold">{c.name}</div>
                         {c.aliases[0] && <div className="text-[12px] font-normal text-muted">גם: {c.aliases.slice(0, 2).join(', ')}</div>}
                       </th>
-                      <td className="p-3">{STAGE_LABEL[c.stage]}</td>
-                      <td className="p-3" title={c.licenseNote}>
+                      <td className="whitespace-nowrap p-3">{STAGE_LABEL[c.stage]}</td>
+                      <td className="whitespace-nowrap p-3" title={c.licenseNote}>
                         {TRI_LABEL[c.license]}
                       </td>
-                      <td className="p-3 text-muted">לא נבדק</td>
+                      <td className="whitespace-nowrap p-3 text-muted">לא נבדק</td>
                       <td className="p-3">
-                        <Tag tone={p === 'approved' ? 'ok' : p === 'unknown' ? 'warn' : 'plain'}>{POLICY_LABEL[p]}</Tag>
+                        <Tag tone={p === 'approved' ? 'ok' : p === 'unknown' ? 'warn' : 'plain'} className="whitespace-nowrap">{POLICY_LABEL[p]}</Tag>
                       </td>
                       <td className="p-3" title={c.hebrewNote}>
                         {HEBREW_LABEL[c.hebrew]}

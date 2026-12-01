@@ -119,7 +119,7 @@ export function StatusRow({ u, compact = false }: { u: UseCase; compact?: boolea
           <li key={it.label}>
             <Tag tone={it.tone}>
               <Icon size={13} aria-hidden="true" />
-              {!compact && <span className="font-normal opacity-80">{it.label}:</span>}
+              {!compact && <span className="font-normal">{it.label}:</span>}
               {compact ? `${it.label}: ${it.value}` : it.value}
             </Tag>
           </li>

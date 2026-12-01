@@ -14,3 +14,4 @@ media-src/sources-found.json
 video/public/vo/*.wav
 !video/public/vo/.keep
 *.tsbuildinfo
+public/axe.min.js
